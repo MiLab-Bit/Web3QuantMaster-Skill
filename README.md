@@ -78,7 +78,7 @@ python main.py risk-assessment --symbol BTCUSDT
 
 ---
 
-## 接进你的工作流（MCP）
+## Agent Skills（Context-Efficient）\n\n仓库内提供符合 Agent Skills 目录结构的渐进式披露 Skill：\n\n- 入口：[`skills/web3-quant-master/SKILL.md`](skills/web3-quant-master/SKILL.md)\n- 只加载当前任务对应的 task-cluster reference，不默认加载整个知识库。\n- 工作流状态通过 JSON manifest 外置，支持显式续接。\n- 确定性数值计算继续使用现有 Python engines；结果可通过脚本紧凑化。\n- 根目录旧 `SKILL.md` 暂时保留为兼容入口；新安装请指向 `skills/web3-quant-master/`。\n\n## 接进你的工作流（MCP）
 
 49 个现成工具，分 8 类：**市场数据 / 策略研发 / 风控管理 / 组合管理 / 链上分析 / DeFi / 安全审计 / 数据查询**。
 
