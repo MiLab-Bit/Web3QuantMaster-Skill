@@ -31,6 +31,12 @@ class StatelessRuntimeTests(unittest.TestCase):
         spec = next(item for item in response["result"]["tools"] if item["name"] == "run_backtest")
         self.assertIn("strategy", spec["inputSchema"]["properties"])
 
+    def test_selected_handler_module_is_loaded_in_isolation(self):
+        module = _load_handler_module("data")
+        self.assertEqual(module.__name__, _NAMESPACE + ".data")
+        loaded = [key for key in sys.modules if key.startswith(_NAMESPACE + ".")]
+        self.assertEqual(loaded, [_NAMESPACE + ".data"])
+
     def test_unknown_tool_is_stable_error(self):
         response = handle_request({"jsonrpc": "2.0", "method": "tools/call", "id": 3, "params": {"name": "missing", "arguments": {}}})
         self.assertEqual(response["error"]["code"], -32602)
