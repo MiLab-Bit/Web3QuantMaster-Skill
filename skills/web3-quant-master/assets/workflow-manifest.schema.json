@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MiLab-Bit/Web3QuantMaster-Skill/blob/master/skills/web3-quant-master/assets/workflow-manifest.schema.json",
+  "title": "Web3QuantMaster Workflow Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "workflow_id", "task_type", "request", "scope", "data_requirements", "source_policy", "run_config", "artifacts", "checkpoint", "status", "warnings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workflow_id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "task_type": {"enum": ["market_research", "strategy_research", "factor_research", "risk_assessment", "portfolio_analysis", "onchain_defi"]},
+    "request": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "scope": {"type": "object"},
+    "data_requirements": {"type": "array", "items": {"type": "object"}},
+    "source_policy": {"type": "object"},
+    "run_config": {"type": "object"},
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "checkpoint": {"$ref": "#/$defs/checkpoint"},
+    "status": {"enum": ["created", "running", "blocked", "completed", "failed"]},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "created_at": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed_steps", "pending_steps", "updated_at"],
+      "properties": {
+        "completed_steps": {"type": "array", "items": {"type": "string"}},
+        "pending_steps": {"type": "array", "items": {"type": "string"}},
+        "updated_at": {"type": "string"},
+        "engine_versions": {"type": "object"},
+        "source_snapshots": {"type": "array", "items": {"type": "object"}},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
