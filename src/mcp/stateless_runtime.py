@@ -200,5 +200,8 @@ def serve_stdio() -> None:
             response = _error(None, -32700, "Parse error")
         else:
             response = handle_request(request)
+        # JSON-RPC notifications have no id and must not receive a response.
+        if isinstance(request, dict) and "id" not in request:
+            continue
         sys.stdout.write(json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\n")
         sys.stdout.flush()
