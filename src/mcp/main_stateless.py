@@ -1,6 +1,6 @@
 """CLI entry point for the experimental stateless MCP runtime.
 
-Run with: python -m mcp.main_stateless
+Run with: python src/mcp/main_stateless.py
 The canonical MCP entry point remains mcp.main until compatibility migration is approved.
 """
 from __future__ import annotations
