@@ -78,7 +78,7 @@ python main.py risk-assessment --symbol BTCUSDT
 
 ---
 
-## Agent Skills（Context-Efficient）\n\n仓库内提供符合 Agent Skills 目录结构的渐进式披露 Skill：\n\n- 入口：[`skills/web3-quant-master/SKILL.md`](skills/web3-quant-master/SKILL.md)\n- 只加载当前任务对应的 task-cluster reference，不默认加载整个知识库。\n- 工作流状态通过 JSON manifest 外置，支持显式续接。\n- 确定性数值计算继续使用现有 Python engines；结果可通过脚本紧凑化。\n- 根目录旧 `SKILL.md` 暂时保留为兼容入口；新安装请指向 `skills/web3-quant-master/`。\n\n## 接进你的工作流（MCP）\n\n另有实验性无状态 MCP 入口：`python -m mcp.main_stateless`（需先安装项目并确保 `src` 在 Python 导入路径中）。它从各 handler 的字面量 `TOOLS` 声明静态读取完整输入 Schema，发现工具时不导入 handler，调用时只加载被选中的 handler。当前仍保留 `src/mcp/main.py` 为兼容入口；新入口通过回归测试前不替换默认服务。\n
+## Agent Skills（Context-Efficient）\n\n仓库内提供符合 Agent Skills 目录结构的渐进式披露 Skill：\n\n- 入口：[`skills/web3-quant-master/SKILL.md`](skills/web3-quant-master/SKILL.md)\n- 只加载当前任务对应的 task-cluster reference，不默认加载整个知识库。\n- 工作流状态通过 JSON manifest 外置，支持显式续接。\n- 确定性数值计算继续使用现有 Python engines；结果可通过脚本紧凑化。\n- 根目录旧 `SKILL.md` 暂时保留为兼容入口；新安装请指向 `skills/web3-quant-master/`。\n\n## 接进你的工作流（MCP）\n\n另有实验性无状态 MCP 入口：`python src/mcp/main_stateless.py`（可追加 `--count` 做工具目录检查）。它从各 handler 的字面量 `TOOLS` 声明静态读取完整输入 Schema，发现工具时不导入 handler，调用时只加载被选中的 handler。当前仍保留 `src/mcp/main.py` 为兼容入口；新入口通过回归测试前不替换默认服务。\n
 
 49 个现成工具，分 8 类：**市场数据 / 策略研发 / 风控管理 / 组合管理 / 链上分析 / DeFi / 安全审计 / 数据查询**。
 
