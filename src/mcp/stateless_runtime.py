@@ -194,6 +194,7 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any]:
 def serve_stdio() -> None:
     """Serve newline-delimited JSON-RPC requests over stdio."""
     for line in sys.stdin:
+        request = None
         try:
             request = json.loads(line)
         except json.JSONDecodeError:
