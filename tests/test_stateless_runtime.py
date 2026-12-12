@@ -48,7 +48,7 @@ class StatelessRuntimeTests(unittest.TestCase):
 
     def test_stdio_suppresses_notification_responses(self):
         from mcp.stateless_runtime import serve_stdio
-        incoming = '{"jsonrpc":"2.0","method":"notifications/initialized"}\\n{"jsonrpc":"2.0","method":"ping","id":9}\\n'
+        incoming = '{"jsonrpc":"2.0","method":"notifications/initialized"}\n{"jsonrpc":"2.0","method":"ping","id":9}\n'
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(incoming)), redirect_stdout(output):
             serve_stdio()
