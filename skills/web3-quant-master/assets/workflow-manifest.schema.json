@@ -39,7 +39,7 @@
       "properties": {
         "completed_steps": {"type": "array", "items": {"type": "string"}},
         "pending_steps": {"type": "array", "items": {"type": "string"}},
-        "updated_at": {"type": "string"},
+        "updated_at": {"type": ["string", "null"]},
         "engine_versions": {"type": "object"},
         "source_snapshots": {"type": "array", "items": {"type": "object"}},
         "notes": {"type": "array", "items": {"type": "string"}}
