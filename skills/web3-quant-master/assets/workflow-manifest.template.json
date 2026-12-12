@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "replace-with-stable-id",
+  "task_type": "market_research",
+  "request": "Describe the requested research question.",
+  "scope": {
+    "assets": [],
+    "chains": [],
+    "exchanges": [],
+    "interval": null,
+    "time_range": {
+      "start": null,
+      "end": null
+    }
+  },
+  "data_requirements": [],
+  "source_policy": {
+    "allowed_tiers": ["live", "cache"],
+    "max_age_seconds": null,
+    "require_timestamp": true
+  },
+  "run_config": {},
+  "artifacts": [],
+  "checkpoint": {
+    "completed_steps": [],
+    "pending_steps": [],
+    "updated_at": null,
+    "engine_versions": {},
+    "source_snapshots": [],
+    "notes": []
+  },
+  "status": "created",
+  "warnings": []
+}
