@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import io
+import json
 import sys
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
 
 SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
@@ -41,6 +45,16 @@ class StatelessRuntimeTests(unittest.TestCase):
         response = handle_request({"jsonrpc": "2.0", "method": "tools/call", "id": 3, "params": {"name": "missing", "arguments": {}}})
         self.assertEqual(response["error"]["code"], -32602)
         self.assertEqual(response["error"]["message"], "Unknown tool")
+
+    def test_stdio_suppresses_notification_responses(self):
+        from mcp.stateless_runtime import serve_stdio
+        incoming = '{"jsonrpc":"2.0","method":"notifications/initialized"}\\n{"jsonrpc":"2.0","method":"ping","id":9}\\n'
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(incoming)), redirect_stdout(output):
+            serve_stdio()
+        lines = output.getvalue().splitlines()
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(json.loads(lines[0])["id"], 9)
 
     def test_requests_are_independent(self):
         first = handle_request({"jsonrpc": "2.0", "method": "ping", "id": "a"})
