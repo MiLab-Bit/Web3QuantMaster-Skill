@@ -1,0 +1,48 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC_ROOT))
+
+from mcp.stateless_runtime import get_tool_catalog, handle_request, _load_handler_module, _NAMESPACE
+
+
+class StatelessRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        get_tool_catalog.cache_clear()
+        _load_handler_module.cache_clear()
+        for key in list(sys.modules):
+            if key == _NAMESPACE or key.startswith(_NAMESPACE + "."):
+                sys.modules.pop(key, None)
+
+    def test_catalog_has_real_schemas_without_importing_handlers(self):
+        catalog = get_tool_catalog()
+        self.assertGreaterEqual(len(catalog), 40)
+        spec = next(item for item in catalog if item["name"] == "data_fetch_ohlcv")
+        self.assertIn("symbol", spec["inputSchema"]["properties"])
+        self.assertFalse(any(key.startswith(_NAMESPACE + ".") for key in sys.modules))
+
+    def test_tools_list_returns_full_schema(self):
+        response = handle_request({"jsonrpc": "2.0", "method": "tools/list", "id": 2})
+        self.assertIn("result", response)
+        spec = next(item for item in response["result"]["tools"] if item["name"] == "run_backtest")
+        self.assertIn("strategy", spec["inputSchema"]["properties"])
+
+    def test_unknown_tool_is_stable_error(self):
+        response = handle_request({"jsonrpc": "2.0", "method": "tools/call", "id": 3, "params": {"name": "missing", "arguments": {}}})
+        self.assertEqual(response["error"]["code"], -32602)
+        self.assertEqual(response["error"]["message"], "Unknown tool")
+
+    def test_requests_are_independent(self):
+        first = handle_request({"jsonrpc": "2.0", "method": "ping", "id": "a"})
+        second = handle_request({"jsonrpc": "2.0", "method": "ping", "id": "b"})
+        self.assertEqual(first["id"], "a")
+        self.assertEqual(second["id"], "b")
+        self.assertEqual(first["result"], second["result"])
+
+
+if __name__ == "__main__":
+    unittest.main()
