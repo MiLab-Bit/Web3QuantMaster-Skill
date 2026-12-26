@@ -51,7 +51,7 @@ Web3QuantMaster 是一款只读的数字资产量化研究助手。研究以历�
 
 </details>
 
-## 怎么开始
+## 本地安装与研究命令
 
 ```bash
 pip install -e .          # 装核心依赖
@@ -67,7 +67,7 @@ python main.py risk-assessment --symbol BTCUSDT
 
 ---
 
-## 接进你的工作流（MCP）
+## 模型上下文协议（MCP）接入
 
 49 个现成工具，分 8 类：**市场数据 / 策略研发 / 风控管理 / 组合管理 / 链上分析 / DeFi / 安全审计 / 数据查询**。
 
